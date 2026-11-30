@@ -1,0 +1,9 @@
+# Netlify build settings. SPA fallback and security headers come from public/_redirects and
+# public/_headers (same format as Cloudflare Pages). Set the VITE_* variables in
+# Site configuration → Environment variables (see docs/environment-variables.md).
+[build]
+  command = "npm run build"
+  publish = "dist"
+
+[build.environment]
+  NODE_VERSION = "22"

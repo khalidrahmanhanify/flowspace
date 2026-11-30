@@ -38,6 +38,14 @@ Dashboard settings:
 7. Verify on the deployed URL: sign up → confirm email → onboarding → create workspace → invite a
    second account → accept → both see live task updates; password reset; account deletion.
 
+## 2b. Netlify (alternative to Cloudflare Pages)
+
+`netlify.toml` sets the build (`npm run build` → `dist`, Node 22); `public/_redirects` and
+`public/_headers` work unchanged. In Netlify: Add new site → Import from GitHub → pick the repo →
+Site configuration → Environment variables: `VITE_SUPABASE_URL`, `VITE_SUPABASE_PUBLISHABLE_KEY`,
+`VITE_SITE_URL=https://<site>.netlify.app` → Deploy. Then add that URL to Supabase Auth URL
+configuration and `ALLOWED_ORIGINS`.
+
 A custom domain is optional and normally costs money to register.
 
 ## Free-tier reality check
