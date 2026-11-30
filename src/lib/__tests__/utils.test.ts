@@ -27,6 +27,19 @@ describe('utils', () => {
     );
   });
 
+  it('explains auth email quota errors instead of blaming the user', () => {
+    const quota = errorMessage({
+      message: 'email rate limit exceeded',
+      code: 'over_email_send_rate_limit',
+    });
+    expect(quota).toMatch(/hourly email limit/);
+    expect(errorMessage({ message: 'email rate limit exceeded' })).toMatch(/hourly email limit/);
+    expect(errorMessage({ message: 'x', code: 'email_address_not_authorized' })).toMatch(
+      /email setup/,
+    );
+    expect(errorMessage({ message: 'Request rate limit reached' })).toMatch(/Too many attempts/);
+  });
+
   it('only allows same-origin relative redirects', () => {
     expect(safeNext('/app/x/tasks')).toBe('/app/x/tasks');
     expect(safeNext('//evil.example')).toBe('/app');

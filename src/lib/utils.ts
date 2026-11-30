@@ -78,7 +78,15 @@ export function errorMessage(
       return msg.startsWith('Invalid timezone') ? 'Unknown timezone.' : fallback;
     case 'PGRST116':
       return 'Not found.';
+    // Supabase Auth: the project's outgoing-email quota is used up (project-wide, not per user).
+    case 'over_email_send_rate_limit':
+      return 'We can’t send emails right now — FlowSpace has reached its hourly email limit. Please try again later.';
+    // Supabase's built-in test sender only delivers to the project team's own addresses.
+    case 'email_address_not_authorized':
+      return 'We can’t send email to this address yet. The site owner needs to finish email setup.';
   }
+  if (/email rate limit/i.test(msg))
+    return 'We can’t send emails right now — FlowSpace has reached its hourly email limit. Please try again later.';
   if (/Failed to fetch|NetworkError/i.test(msg)) return 'Network error — check your connection.';
   if (/Invalid login credentials/i.test(msg)) return 'Incorrect email or password.';
   if (/Email not confirmed/i.test(msg))
