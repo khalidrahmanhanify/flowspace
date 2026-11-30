@@ -1,0 +1,9 @@
+dist
+node_modules
+coverage
+package-lock.json
+docs/product-brief.md
+docs/master-prompt.md
+supabase/.temp
+playwright-report
+test-results
