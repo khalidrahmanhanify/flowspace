@@ -66,6 +66,11 @@ npm run dev
 - [SMTP setup](docs/smtp-setup.md) · [Deployment](docs/deployment.md) · [Testing](docs/testing.md)
 - [Launch checklist](docs/launch-checklist.md) · [Implementation status](docs/implementation-status.md)
 
+## Presentation
+
+A 3D, single-file presentation of the project lives in [`presentation/`](presentation/README.md)
+(`npm run presentation:build` → `presentation/dist/FlowSpace-Presentation.html`).
+
 ## Security in one paragraph
 
 Every tenant table has RLS; policies combine `to authenticated` with explicit membership/role

@@ -7,3 +7,5 @@ docs/master-prompt.md
 supabase/.temp
 playwright-report
 test-results
+presentation/dist
+presentation/src/screens

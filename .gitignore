@@ -20,3 +20,6 @@ supabase/.env
 
 # Local tooling
 .claude/
+
+# Built presentation (rebuild with npm run presentation:build)
+presentation/dist
