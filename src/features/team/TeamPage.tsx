@@ -66,7 +66,7 @@ export default function TeamPage() {
           )
         }
       />
-      <div className="grid gap-5 xl:grid-cols-[1.6fr_1fr]">
+      <div className="grid gap-5 xl:grid-cols-[minmax(0,1.6fr)_minmax(0,1fr)]">
         <Card className="overflow-hidden">
           <h2 className="sr-only">Members</h2>
           {membersLoading ? (

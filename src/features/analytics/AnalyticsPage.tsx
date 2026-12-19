@@ -1,6 +1,7 @@
 import { useMemo, useState } from 'react';
 import { Bar, BarChart, CartesianGrid, ResponsiveContainer, Tooltip, XAxis, YAxis } from 'recharts';
 import { Download } from 'lucide-react';
+import { Select } from '@/components/ui/form';
 import { toast } from 'sonner';
 import { pluralize } from '@/lib/utils';
 import { fmt, formatDuration } from '@/lib/dates';
@@ -100,16 +101,16 @@ export default function AnalyticsPage() {
         <Card className="p-6">
           <div className="flex items-center justify-between gap-3">
             <h2 className="text-lg font-medium">Tasks completed</h2>
-            <select
+            <Select
+              variant="pill"
               aria-label="Period"
               value={range}
               onChange={(e) => setRange(e.target.value as CompletionRange)}
-              className="rounded-full bg-muted px-4 py-2 text-sm"
             >
               <option value="weekly">Last 8 weeks</option>
               <option value="monthly">Last 6 months</option>
               <option value="yearly">This year</option>
-            </select>
+            </Select>
           </div>
           <div className="mt-4 h-64">
             {completed.isLoading ? (

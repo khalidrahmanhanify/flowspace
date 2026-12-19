@@ -131,7 +131,7 @@ export function Timeline({
   return (
     <div className="flex h-full flex-col rounded-[28px] border border-line bg-surface">
       <div
-        className="scrollbar-thin flex-1 overflow-x-auto overscroll-x-contain"
+        className="scroll-slim flex-1 overflow-x-auto overscroll-x-contain"
         tabIndex={0}
         role="region"
         aria-label="Task timeline"

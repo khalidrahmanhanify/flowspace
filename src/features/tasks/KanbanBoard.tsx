@@ -135,7 +135,7 @@ export function KanbanBoard({
         },
       }}
     >
-      <div className="scrollbar-thin -mx-1 flex gap-4 overflow-x-auto px-1 pb-3">
+      <div className="scroll-slim -mx-1 flex gap-4 overflow-x-auto px-1 pb-3">
         {BOARD_COLUMNS.map((status) => (
           <Column
             key={status}

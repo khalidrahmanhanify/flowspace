@@ -8,9 +8,10 @@ import { supabase } from '@/lib/supabase/client';
 import { profileSchema } from '@/lib/validation/schemas';
 import { browserTimezone, timezoneList } from '@/lib/dates';
 import { errorMessage } from '@/lib/utils';
+import { backupImage } from '@/lib/images';
 import { Button } from '@/components/ui/button';
 import { Field, FormError, Input, Select } from '@/components/ui/form';
-import { FullPageSpinner } from '@/components/ui/misc';
+import { FullPageSpinner, ImageUrlPreview } from '@/components/ui/misc';
 import { AuthLayout } from '@/features/auth/AuthLayout';
 import { useAuth } from '@/features/auth/AuthProvider';
 import { safeNext } from '@/features/auth/guards';
@@ -48,12 +49,20 @@ export default function OnboardingPage() {
 
   const saveProfile = form.handleSubmit(async (v) => {
     setError(null);
+    let avatarUrl = v.avatarUrl || null;
+    if (avatarUrl) {
+      try {
+        avatarUrl = (await backupImage(avatarUrl)).url;
+      } catch (err) {
+        return form.setError('avatarUrl', { message: errorMessage(err) }, { shouldFocus: true });
+      }
+    }
     const { error } = await supabase
       .from('profiles')
       .update({
         display_name: v.displayName,
         timezone: v.timezone,
-        avatar_url: v.avatarUrl || null,
+        avatar_url: avatarUrl,
         onboarded_at: new Date().toISOString(),
       })
       .eq('id', user.id);
@@ -77,12 +86,15 @@ export default function OnboardingPage() {
             hint="An https:// link to a square image. Initials are used otherwise."
           >
             {(p) => (
-              <Input
-                {...p}
-                inputMode="url"
-                placeholder="https://…"
-                {...form.register('avatarUrl')}
-              />
+              <>
+                <Input
+                  {...p}
+                  inputMode="url"
+                  placeholder="https://…"
+                  {...form.register('avatarUrl')}
+                />
+                <ImageUrlPreview url={form.watch('avatarUrl')} name={form.watch('displayName')} />
+              </>
             )}
           </Field>
           <Field

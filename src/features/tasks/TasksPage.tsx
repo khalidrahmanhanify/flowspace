@@ -278,17 +278,17 @@ function TaskTable({ tasks, onOpen }: { tasks: Task[]; onOpen: (id: string) => v
         <label htmlFor="task-sort" className="text-subtle">
           Sort by
         </label>
-        <select
+        <Select
+          variant="pill"
           id="task-sort"
           value={sort}
           onChange={(e) => setSort(e.target.value as SortKey)}
-          className="rounded-full bg-muted px-3 py-1.5"
         >
           <option value="due">Due date</option>
           <option value="priority">Priority</option>
           <option value="updated">Recently updated</option>
           <option value="title">Title</option>
-        </select>
+        </Select>
       </div>
       <div className="overflow-x-auto">
         <table className="w-full min-w-[860px] text-left text-sm">
@@ -332,7 +332,8 @@ function TaskTable({ tasks, onOpen }: { tasks: Task[]; onOpen: (id: string) => v
                   </td>
                   <td className="px-3 py-3">
                     {can.write ? (
-                      <select
+                      <Select
+                        variant="pill"
                         aria-label={`Status of ${t.title}`}
                         value={t.status}
                         onChange={(e) =>
@@ -341,14 +342,14 @@ function TaskTable({ tasks, onOpen }: { tasks: Task[]; onOpen: (id: string) => v
                             { onError: (err) => toast.error(errorMessage(err)) },
                           )
                         }
-                        className="rounded-full bg-muted px-2.5 py-1 text-xs"
+                        className="h-8 pl-3 text-xs"
                       >
                         {TASK_STATUSES.map((s) => (
                           <option key={s} value={s}>
                             {TASK_STATUS_LABEL[s]}
                           </option>
                         ))}
-                      </select>
+                      </Select>
                     ) : (
                       <StatusChip status={t.status} />
                     )}

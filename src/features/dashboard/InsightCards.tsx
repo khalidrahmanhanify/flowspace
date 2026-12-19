@@ -1,7 +1,8 @@
 import { useEffect, useMemo, useState } from 'react';
 import { Link } from 'react-router';
 import { Bar, BarChart, LabelList, ResponsiveContainer, Tooltip, XAxis, YAxis } from 'recharts';
-import { ChevronDown, Clock, Clock3, Plus, Video, CalendarDays } from 'lucide-react';
+import { Clock, Clock3, Plus, Video, CalendarDays } from 'lucide-react';
+import { Select } from '@/components/ui/form';
 import { toast } from 'sonner';
 import { cn } from '@/lib/utils';
 import { fmt, formatClock, formatDuration } from '@/lib/dates';
@@ -80,24 +81,19 @@ export function TaskCompletedCard() {
         <h2 id="completed-title" className="text-[19px] font-normal tracking-tight">
           Task Completed
         </h2>
-        <label className="relative">
-          <span className="sr-only">Reporting period</span>
-          <select
-            value={range}
-            onChange={(e) => setRange(e.target.value as CompletionRange)}
-            className="h-10 appearance-none rounded-full bg-muted-2 pr-9 pl-4 text-sm focus:outline-none focus-visible:ring-2 focus-visible:ring-ink"
-          >
-            {(Object.keys(RANGE_LABEL) as CompletionRange[]).map((r) => (
-              <option key={r} value={r}>
-                {RANGE_LABEL[r]}
-              </option>
-            ))}
-          </select>
-          <ChevronDown
-            className="pointer-events-none absolute top-1/2 right-3.5 h-4 w-4 -translate-y-1/2"
-            aria-hidden
-          />
-        </label>
+        <Select
+          variant="pill"
+          aria-label="Reporting period"
+          value={range}
+          onChange={(e) => setRange(e.target.value as CompletionRange)}
+          className="h-10 bg-muted-2 pl-4"
+        >
+          {(Object.keys(RANGE_LABEL) as CompletionRange[]).map((r) => (
+            <option key={r} value={r}>
+              {RANGE_LABEL[r]}
+            </option>
+          ))}
+        </Select>
       </div>
       <p
         className="mt-3 flex items-center gap-2 text-[15px] text-subtle"

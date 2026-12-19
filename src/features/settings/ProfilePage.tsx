@@ -8,12 +8,13 @@ import { ArrowLeft, Download, LogOut } from 'lucide-react';
 import { toast } from 'sonner';
 import { supabase } from '@/lib/supabase/client';
 import { errorMessage } from '@/lib/utils';
+import { backupImage } from '@/lib/images';
 import { timezoneList } from '@/lib/dates';
 import { downloadFile } from '@/lib/export/csv';
 import { profileSchema, resetSchema } from '@/lib/validation/schemas';
 import { Button } from '@/components/ui/button';
 import { Field, FormError, Input, Select } from '@/components/ui/form';
-import { Avatar, Card } from '@/components/ui/misc';
+import { Avatar, Card, ImageUrlPreview } from '@/components/ui/misc';
 import { ConfirmDialog } from '@/components/ui/confirm';
 import { LogoPill } from '@/components/shared/Logo';
 import { useAuth } from '@/features/auth/AuthProvider';
@@ -52,12 +53,25 @@ export default function ProfilePage() {
 
   const saveProfile = form.handleSubmit(async (v) => {
     setError(null);
+    let avatarUrl = v.avatarUrl || null;
+    if (avatarUrl) {
+      try {
+        const backup = await backupImage(avatarUrl);
+        avatarUrl = backup.url;
+        if (!backup.backedUp)
+          toast.message('Saved the image as a link', {
+            description: 'The image backup service isn’t available, so the original link is used.',
+          });
+      } catch (err) {
+        return form.setError('avatarUrl', { message: errorMessage(err) }, { shouldFocus: true });
+      }
+    }
     const { error } = await supabase
       .from('profiles')
       .update({
         display_name: v.displayName,
         timezone: v.timezone,
-        avatar_url: v.avatarUrl || null,
+        avatar_url: avatarUrl,
       })
       .eq('id', user!.id);
     if (error) return setError(errorMessage(error));
@@ -171,7 +185,20 @@ export default function ProfilePage() {
                 error={e.avatarUrl?.message}
                 hint="Optional https:// link. Leave empty to use initials."
               >
-                {(p) => <Input {...p} inputMode="url" {...form.register('avatarUrl')} />}
+                {(p) => (
+                  <>
+                    <Input
+                      {...p}
+                      inputMode="url"
+                      placeholder="https://…"
+                      {...form.register('avatarUrl')}
+                    />
+                    <ImageUrlPreview
+                      url={form.watch('avatarUrl')}
+                      name={form.watch('displayName')}
+                    />
+                  </>
+                )}
               </Field>
               <Field label="Timezone" error={e.timezone?.message}>
                 {(p) => (

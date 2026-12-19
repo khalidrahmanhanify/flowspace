@@ -1,5 +1,5 @@
-import type { ReactNode } from 'react';
-import { Loader2 } from 'lucide-react';
+import { useState, type ReactNode } from 'react';
+import { ImageOff, Loader2 } from 'lucide-react';
 import { cn, initials } from '@/lib/utils';
 import type { Profile } from '@/lib/supabase/types';
 
@@ -55,15 +55,20 @@ export function Avatar({
     ring && 'ring-[3px] ring-surface',
     className,
   );
-  if (profile?.avatar_url) {
+  // If the picture can't load (blocked, deleted, not an image) show initials, never alt text.
+  const [failedSrc, setFailedSrc] = useState<string | null>(null);
+  const src = profile?.avatar_url;
+  if (src && failedSrc !== src) {
     return (
       <img
-        src={profile.avatar_url}
+        src={src}
         alt={name}
         style={style}
-        className={cn(base, 'object-cover')}
+        className={cn(base, 'bg-muted object-cover text-transparent')}
         referrerPolicy="no-referrer"
         loading="lazy"
+        decoding="async"
+        onError={() => setFailedSrc(src)}
       />
     );
   }
@@ -76,6 +81,46 @@ export function Avatar({
     >
       {initials(name)}
     </span>
+  );
+}
+
+/** Live check of a pasted avatar link, shown under the URL field. */
+export function ImageUrlPreview({ url, name }: { url: string | undefined; name: string }) {
+  const clean = (url ?? '').trim();
+  const [state, setState] = useState<{ src: string; ok: boolean } | null>(null);
+  if (!/^https:\/\/\S+$/.test(clean)) return null;
+  const status = state?.src === clean ? (state.ok ? 'ok' : 'error') : 'loading';
+  return (
+    <div className="mt-2 flex items-center gap-3 rounded-2xl bg-muted-2 p-2.5 pr-4">
+      <span className="relative grid h-12 w-12 shrink-0 place-items-center overflow-hidden rounded-full bg-muted">
+        {status === 'error' ? (
+          <ImageOff className="h-5 w-5 text-subtle" aria-hidden />
+        ) : (
+          <img
+            key={clean}
+            src={clean}
+            alt=""
+            referrerPolicy="no-referrer"
+            className={cn('h-full w-full object-cover', status === 'loading' && 'opacity-0')}
+            onLoad={() => setState({ src: clean, ok: true })}
+            onError={() => setState({ src: clean, ok: false })}
+          />
+        )}
+        {status === 'loading' && (
+          <Loader2 className="absolute h-4 w-4 animate-spin text-subtle" aria-hidden />
+        )}
+      </span>
+      <p
+        role="status"
+        className={cn('text-sm', status === 'error' ? 'text-[#a3122b]' : 'text-subtle-2')}
+      >
+        {status === 'loading'
+          ? 'Checking the image…'
+          : status === 'ok'
+            ? `Looks good, ${name.split(' ')[0] || 'there'}. We’ll keep our own copy when you save, so it won’t break later.`
+            : 'Can’t preview this link. Make sure it opens the picture itself (right-click the image → “Copy image address”). We’ll still try to fetch it when you save.'}
+      </p>
+    </div>
   );
 }
 

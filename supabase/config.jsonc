@@ -458,6 +458,9 @@
     "delete-account": {
       "verify_jwt": false,
     },
+    "mirror-image": {
+      "verify_jwt": false,
+    },
   },
 
   "edge_runtime": {

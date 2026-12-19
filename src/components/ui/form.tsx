@@ -3,18 +3,29 @@ import {
   useId,
   type InputHTMLAttributes,
   type ReactNode,
-  type SelectHTMLAttributes,
   type TextareaHTMLAttributes,
 } from 'react';
-import { ChevronDown } from 'lucide-react';
 import { cn } from '@/lib/utils';
+import { DateField } from './date-picker';
+
+export { Select } from './select';
 
 const fieldBase =
   'w-full rounded-2xl border border-line bg-surface px-4 text-[15px] text-text placeholder:text-subtle transition-colors focus:border-ink focus:outline-none focus-visible:outline-none focus:ring-2 focus:ring-ink/10 disabled:bg-muted-2 disabled:text-subtle aria-[invalid=true]:border-coral';
 
 export const Input = forwardRef<HTMLInputElement, InputHTMLAttributes<HTMLInputElement>>(
-  function Input({ className, ...props }, ref) {
-    return <input ref={ref} className={cn(fieldBase, 'h-12', className)} {...props} />;
+  function Input({ className, type, ...props }, ref) {
+    // Date inputs get the custom calendar picker instead of the browser's native one.
+    if (type === 'date' || type === 'datetime-local')
+      return (
+        <DateField
+          ref={ref}
+          type={type as 'date' | 'datetime-local'}
+          className={className}
+          {...props}
+        />
+      );
+    return <input type={type} ref={ref} className={cn(fieldBase, 'h-12', className)} {...props} />;
   },
 );
 
@@ -30,26 +41,6 @@ export const Textarea = forwardRef<
     />
   );
 });
-
-export const Select = forwardRef<HTMLSelectElement, SelectHTMLAttributes<HTMLSelectElement>>(
-  function Select({ className, children, ...props }, ref) {
-    return (
-      <div className="relative">
-        <select
-          ref={ref}
-          className={cn(fieldBase, 'h-12 appearance-none pr-10', className)}
-          {...props}
-        >
-          {children}
-        </select>
-        <ChevronDown
-          className="pointer-events-none absolute top-1/2 right-4 h-4 w-4 -translate-y-1/2 text-subtle"
-          aria-hidden
-        />
-      </div>
-    );
-  },
-);
 
 type FieldProps = {
   label: string;

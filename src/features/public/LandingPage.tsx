@@ -49,7 +49,7 @@ const features = [
 export default function LandingPage() {
   return (
     <PublicLayout>
-      <section className="grid items-center gap-10 py-14 lg:grid-cols-[1.1fr_1fr] lg:py-20">
+      <section className="grid items-center gap-10 py-14 lg:grid-cols-[minmax(0,1.1fr)_minmax(0,1fr)] lg:py-20">
         <div>
           <p className="inline-flex items-center gap-2 rounded-full bg-lime px-4 py-1.5 text-sm font-medium text-ink">
             Free to use · No credit card
@@ -93,7 +93,7 @@ export default function LandingPage() {
       </section>
 
       <section className="mt-12 overflow-hidden rounded-[32px] bg-ink p-8 text-white sm:p-12">
-        <div className="grid items-center gap-8 lg:grid-cols-[1.4fr_1fr]">
+        <div className="grid items-center gap-8 lg:grid-cols-[minmax(0,1.4fr)_minmax(0,1fr)]">
           <div>
             <h2 className="text-3xl font-medium tracking-tight sm:text-4xl">
               Start with one workspace. Add more any time.
@@ -133,7 +133,7 @@ function HeroPreview() {
             </span>
           </div>
         </div>
-        <div className="mt-5 grid grid-cols-[1fr_1.6fr] gap-3">
+        <div className="mt-5 grid grid-cols-[minmax(0,1fr)_minmax(0,1.6fr)] gap-3">
           <div className="space-y-3">
             <div className="rounded-3xl bg-lavender p-4 text-ink">
               <p className="text-2xl font-medium">Time</p>

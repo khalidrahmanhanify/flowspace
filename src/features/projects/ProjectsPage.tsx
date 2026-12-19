@@ -97,7 +97,7 @@ export default function ProjectsPage() {
       <div
         role="tablist"
         aria-label="Filter projects by status"
-        className="scrollbar-thin -mx-1 mb-6 flex gap-2 overflow-x-auto px-1 pb-1"
+        className="scroll-slim -mx-1 mb-6 flex gap-2 overflow-x-auto px-1 pb-1"
       >
         {FILTERS.map((f) => (
           <button

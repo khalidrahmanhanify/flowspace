@@ -65,7 +65,7 @@ export default function WorkspaceSettingsPage() {
           </Button>
         }
       />
-      <div className="grid gap-5 xl:grid-cols-[1.5fr_1fr]">
+      <div className="grid gap-5 xl:grid-cols-[minmax(0,1.5fr)_minmax(0,1fr)]">
         <Card className="p-6 sm:p-8">
           <h2 className="text-xl font-medium">General</h2>
           {!can.admin && (

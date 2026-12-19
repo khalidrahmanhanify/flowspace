@@ -1,5 +1,6 @@
 import { useEffect } from 'react';
 import { Outlet, useParams } from 'react-router';
+import { PageTransition } from '../PageTransition';
 import { WifiOff } from 'lucide-react';
 import { ErrorState, FullPageSpinner } from '@/components/ui/misc';
 import { errorMessage } from '@/lib/utils';
@@ -65,7 +66,9 @@ function Shell({ workspaceId }: { workspaceId: string }) {
           </div>
         )}
         <main id="main" tabIndex={-1} className="focus:outline-none">
-          <Outlet />
+          <PageTransition>
+            <Outlet />
+          </PageTransition>
         </main>
       </div>
     </div>

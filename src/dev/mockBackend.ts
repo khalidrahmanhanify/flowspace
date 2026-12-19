@@ -392,6 +392,9 @@ async function handle(url: URL, method: string, headers: Headers, bodyText: stri
   if (path.startsWith('/auth/v1/logout')) return respond(undefined, 204);
   if (path.startsWith('/auth/v1/'))
     return respond({ error: 'Preview mode: auth is simulated' }, 400);
+  // Design preview has no storage: keep the pasted link as-is.
+  if (path === '/functions/v1/mirror-image')
+    return respond({ url: (JSON.parse(bodyText ?? '{}') as { url?: string }).url ?? null });
   if (path.startsWith('/functions/v1/'))
     return respond({ error: 'Not available in design preview.' }, 400);
   if (path.startsWith('/rest/v1/rpc/'))

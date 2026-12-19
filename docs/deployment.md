@@ -11,6 +11,7 @@ npx supabase login
 npx supabase link                                   # pick the project (stored in supabase/.temp)
 npx supabase db push --remote                       # apply migrations
 npx supabase functions deploy delete-account --remote --use-api --no-verify-jwt
+npx supabase functions deploy mirror-image --remote --use-api --no-verify-jwt   # backs up pasted avatar images
 npx supabase secrets set --remote ALLOWED_ORIGINS=https://<your-site>,http://localhost:5173
 npx supabase db advisors --remote                   # security/performance review
 ```

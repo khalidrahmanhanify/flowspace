@@ -82,12 +82,13 @@ export function TaskDetailDialog({
             description="It may have been deleted, or you no longer have access."
           />
         ) : (
-          <div className="grid gap-6 lg:grid-cols-[1.4fr_1fr]">
+          // minmax(0, …) stops long content in one column from squeezing the other.
+          <div className="grid gap-6 lg:grid-cols-[minmax(0,1.4fr)_minmax(0,1fr)]">
             <div className="min-w-0 space-y-6">
               <Overview task={task} />
               <Comments task={task} />
             </div>
-            <div className="space-y-6">
+            <div className="min-w-0 space-y-6">
               {can.write && (
                 <div className="flex gap-2">
                   <Button variant="secondary" size="sm" onClick={() => setEditOpen(true)}>
@@ -484,19 +485,21 @@ function TimeTracking({ task }: { task: Task }) {
         {(entries.data ?? []).slice(0, 8).map((e) => {
           const who = memberById.get(e.user_id)?.profile;
           return (
-            <li key={e.id} className="flex items-center gap-2 text-sm">
-              <CalendarClock className="h-3.5 w-3.5 shrink-0 text-subtle-2" aria-hidden />
-              <span className="min-w-0 flex-1 truncate">
-                {who?.display_name ?? 'Member'} · {fmt.shortDate(e.started_at, timezone)}{' '}
-                {fmt.time(e.started_at, timezone)}
-                {e.note ? ` · ${e.note}` : ''}
-              </span>
-              <span className="tabular">
+            <li key={e.id} className="flex items-start gap-2.5 rounded-2xl bg-white/60 p-3 text-sm">
+              <CalendarClock className="mt-0.5 h-3.5 w-3.5 shrink-0 text-subtle-2" aria-hidden />
+              <div className="min-w-0 flex-1">
+                <p className="truncate font-medium">{who?.display_name ?? 'Member'}</p>
+                <p className="text-xs text-subtle-2">
+                  {fmt.shortDate(e.started_at, timezone)} · {fmt.time(e.started_at, timezone)}
+                </p>
+                {e.note && <p className="mt-1 text-[13px] break-words text-subtle-2">{e.note}</p>}
+              </div>
+              <span className="tabular shrink-0 font-medium">
                 {e.ended_at ? formatDuration(entryDurationMs(e)) : 'running'}
               </span>
               {e.user_id === user?.id && e.ended_at && can.write && (
                 <button
-                  className="rounded-full p-1 text-subtle-2 hover:bg-white"
+                  className="-mt-0.5 -mr-1 shrink-0 rounded-full p-1.5 text-subtle-2 hover:bg-white"
                   aria-label="Delete time entry"
                   onClick={() =>
                     del.mutate(e.id, { onError: (err) => toast.error(errorMessage(err)) })

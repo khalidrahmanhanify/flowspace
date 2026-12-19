@@ -150,7 +150,7 @@ export default function ProjectDetailPage() {
         )}
       </div>
 
-      <div className="mt-8 grid gap-5 lg:grid-cols-[1.6fr_1fr]">
+      <div className="mt-8 grid gap-5 lg:grid-cols-[minmax(0,1.6fr)_minmax(0,1fr)]">
         <div className="space-y-5">
           <Card className="p-6">
             <h2 className="text-lg font-medium">Overview</h2>

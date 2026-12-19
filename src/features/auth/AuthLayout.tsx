@@ -15,7 +15,7 @@ export function AuthLayout({
 }) {
   return (
     <div className="min-h-dvh bg-canvas px-4 py-6 sm:py-10">
-      <div className="mx-auto grid max-w-6xl overflow-hidden rounded-[var(--radius-shell)] bg-shell lg:grid-cols-[1.05fr_1fr]">
+      <div className="mx-auto grid max-w-6xl overflow-hidden rounded-[var(--radius-shell)] bg-shell lg:grid-cols-[minmax(0,1.05fr)_minmax(0,1fr)]">
         <aside className="relative hidden flex-col justify-between overflow-hidden bg-ink p-10 text-white lg:flex">
           <Link to="/" aria-label="FlowSpace home">
             <LogoPill />
